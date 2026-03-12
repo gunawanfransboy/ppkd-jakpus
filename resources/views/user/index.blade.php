@@ -12,6 +12,7 @@
                         <thead>
                             <tr>
                                 <th>No</th>
+                                <th>Role</th>
                                 <th>Nama</th>
                                 <th>Email</th>
                                 <th>Action</th>
@@ -21,11 +22,13 @@
                             @foreach ($users as $user)
                                 <tr>
                                     <td>{{ $loop->iteration }}</td>
+                                    <td>{{ $user->role->name }}</td>
                                     <td>{{ $user->name }}</td>
                                     <td>{{ $user->email }}</td>
                                     <td>
                                         <a href="{{ route('user.edit', $user->id) }}" class="btn btn-primary btn-sm">Edit</a>
-                                        <form id="delete-form-{{ $user->id }}" method="post" class="d-inline" action="{{ route('user.destroy', $user->id) }}">
+                                        <form id="delete-form-{{ $user->id }}" method="post" class="d-inline"
+                                            action="{{ route('user.destroy', $user->id) }}">
                                             @csrf
                                             @method('DELETE')
                                             <button type="submit" class="btn btn-danger btn-sm delete-btn">Delete</button>

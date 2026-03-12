@@ -88,8 +88,24 @@
     <script src="https://code.jquery.com/jquery-4.0.0.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
     <script>
-        $(document).ready(function() {
-            $(document).on('click', '.delete-btn', function(e) {
+        const imgInput = document.getElementById('image-input');
+        const imgPreview = document.getElementById('img-preview');
+
+        imgInput.addEventListener('change', function () {
+            const file = e.target.files[0];
+            // const file = this.file[0];
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = function () {
+                    imgPreview.src = reader.result;
+                    // imgPreview.src = event.target.result;
+                }
+                reader.readAsDataURL(file);
+            }
+        });
+
+        $(document).ready(function () {
+            $(document).on('click', '.delete-btn', function (e) {
                 e.preventDefault();
                 var form = $(this).closest('form');
                 Swal.fire({

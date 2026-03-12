@@ -2,8 +2,10 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Role;
 use Illuminate\Http\Request;
 use App\Models\User;
+use App\Models\Roles;
 use RealRashid\SweetAlert\Facades\Alert;
 
 class UserController extends Controller
@@ -24,7 +26,8 @@ class UserController extends Controller
     public function create()
     {
         $title = "Create New User";
-        return view('user.create', compact('title'));
+        $roles = Role::all();
+        return view('user.create', compact('title', 'roles'));
     }
 
     /**
@@ -41,6 +44,7 @@ class UserController extends Controller
             'name' => $request->name,
             'email' => $request->email,
             'password' => $request->password,
+            'role_id' => $request->role_id,
         ]);
         Alert::success('Success', 'User created successfully');
         return redirect()->route('user.index');
@@ -61,7 +65,11 @@ class UserController extends Controller
     {
         $title = "Edit User";
         $user = User::find($id);
-        return view('user.edit', compact('title', 'user'));
+        $roles = Role::all();
+        return view('user.edit', [
+            'user' => $user,
+            'roles' => $roles
+        ]);
     }
 
     /**
@@ -71,7 +79,8 @@ class UserController extends Controller
     {
         $request->validate([
             'name' => 'required|string',
-            'email' => 'required|email|unique:users,email', $id,
+            'email' => 'required|email|unique:users,email',
+            $id,
             'password' => 'required|min:8'
         ]);
         $user = User::find($id);

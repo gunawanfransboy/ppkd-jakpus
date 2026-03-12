@@ -12,16 +12,30 @@
                         @csrf
                         @method('PUT')
                         <div class="mb-3">
+                            <label for="name" class="form-label">Role *</label>
+                            <select name="role_id" id="" class="form-control">
+                                <option value="">--Select Role--</option>
+                                @foreach ($roles as $role)
+                                    <option value="{{ $role->id }}" {{ $role->id == $user->role_id ? 'selected' : '' }}>
+                                        {{ $role->name }}
+                                    </option>
+                                @endforeach
+                            </select>
+                        </div>
+                        <div class="mb-3">
                             <label for="name" class="form-label">Name</label>
-                            <input type="text" placeholder="Enter your name" class="form-control" id="name" name="name" value="{{ $user->name }}">
+                            <input type="text" placeholder="Enter your name" class="form-control" id="name" name="name"
+                                value="{{ $user->name }}">
                         </div>
                         <div class="mb-3">
                             <label for="email" class="form-label">Email</label>
-                            <input type="email" placeholder="Enter your email" class="form-control" id="email" name="email" value="{{ $user->email }}">
+                            <input type="email" placeholder="Enter your email" class="form-control" id="email" name="email"
+                                value="{{ $user->email }}">
                         </div>
                         <div class="mb-3">
                             <label for="password" class="form-label">Password</label>
-                            <input type="password" placeholder="Enter your password" class="form-control" id="password" name="password" value="">
+                            <input type="password" placeholder="Enter your password" class="form-control" id="password"
+                                name="password" value="">
                             <small class="text-secondary">Leave blank if you don't want to change the passowrd.</small>
                         </div>
                         <button type="submit" class="btn btn-primary">Save</button>
